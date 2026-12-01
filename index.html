@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Endeavour AI Opportunities</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a partner-ready proposal that turns into live demos
+   IDEA a survey map of the American West: three marked routes to value
+   PICTURE layered western ridgelines with contour lines and a route through three flags; inside each case, the working product
+   COLOUR land #fbfbf2 ground, ink #13242e, contour brown #a8551b, sea #bfe3ee, route magenta #d6127e; night #0d1c24
+   TYPE Overpass 800 + Overpass; prototypes use Inter like a shipped product
+   LAYOUT title and totals across the top, landscape band beneath; cases as full-width rows; phone stacks title, picture, cards */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8eee9);--mut:light-dark(#4d5b61,#9db0b4);--brown:light-dark(#a8551b,#e5925a);--sea:light-dark(#bfe3ee,#163746);--sea2:light-dark(#e3f2f6,#112c38);--mag:light-dark(#d6127e,#ff5bab);--line:light-dark(#dcd8c6,#24404c);--card:light-dark(#ffffff,#11262f);
+--a-bg:light-dark(#f4f6f8,#0c171d);--a-sf:light-dark(#ffffff,#15232b);--a-ln:light-dark(#e2e6ea,#25343d);--a-ink:light-dark(#18212a,#e6ecef);--a-mut:light-dark(#66727d,#93a3ad);--a-acc:light-dark(#1f5fd6,#6ea2ff);--a-accbg:light-dark(#e9f0fd,#182b48);--ok:light-dark(#1d7a47,#5fd08e);--okbg:light-dark(#e5f4eb,#14301f);--warn:light-dark(#9a5b00,#f2b35a);--warnbg:light-dark(#fdf1dc,#33260f);--bad:light-dark(#b3261e,#ff7a70);--badbg:light-dark(#fce8e6,#3a1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,52px)}
+h2{font-size:clamp(26px,3vw,36px)}
+h3{font-size:21px}
+p{margin:0}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.nw{white-space:nowrap}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:8px;border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
+.btn:hover{background:var(--brown);border-color:var(--brown)}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--sea2);color:var(--ink)}
+nav.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+nav.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font-weight:800;font-size:18px;text-decoration:none;margin-right:auto}
+.brand span{color:var(--brown)}
+nav.top .links{display:flex;gap:18px;flex-wrap:wrap}
+nav.top .links a{text-decoration:none;font-weight:600;font-size:15px}
+nav.top .links a:hover{color:var(--brown)}
+.hero{background:var(--sea);padding-bottom:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+.hero p.lede{font-size:18px;max-width:60ch;margin-top:16px}
+.totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.totals div{background:var(--bg);padding:14px 16px}
+.totals b{display:block;font-size:clamp(24px,3vw,34px);font-weight:800;line-height:1.1;white-space:nowrap}
+.totals span{font-size:14px;color:var(--mut)}
+.land{display:block;width:calc(100% + 2*max(5vw,16px));margin-inline:calc(-1*max(5vw,16px));height:clamp(170px,24vw,300px);margin-top:28px}
+.cases{display:grid;gap:22px}
+.case{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.1fr) minmax(0,.8fr);gap:0;border:1.5px solid var(--ink);border-radius:12px;background:var(--card);overflow:hidden}
+.case>div{padding:22px}
+.case .c1{border-right:1px solid var(--line)}
+.case .c2{border-right:1px solid var(--line)}
+.case .c3{background:var(--sea2);display:flex;flex-direction:column;gap:14px}
+.flag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--brown)}
+.flag i{width:14px;height:14px;background:var(--mag);clip-path:polygon(0 0,100% 30%,0 60%)}
+.case h3{margin:8px 0 12px}
+.lbl{font-weight:800;font-size:14px;margin:14px 0 4px}
+.lbl:first-child{margin-top:0}
+.case ul{margin:6px 0 0;padding-left:18px}
+.case li{margin:3px 0}
+.big{font-size:clamp(30px,3.6vw,42px);font-weight:800;line-height:1;white-space:nowrap}
+.weeks{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;margin-top:6px}
+.weeks i{height:12px;border-radius:2px;background:var(--line)}
+.weeks i.on{background:var(--brown)}
+.case .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px}
+td.n,th.n{text-align:right;white-space:nowrap}
+.scroll{overflow-x:auto}
+.gantt{display:grid;grid-template-columns:minmax(120px,220px) minmax(0,1fr);gap:10px 16px;align-items:center;margin-top:20px}
+.gantt .track{position:relative;height:30px;background:repeating-linear-gradient(90deg,var(--line) 0 1px,transparent 1px calc(100%/16));border-radius:4px}
+.gantt .bar{position:absolute;top:3px;bottom:3px;border-radius:4px;background:var(--brown);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
+.gantt .bar.p{background:var(--mag)}
+.gscale{display:flex;justify-content:space-between;font-size:13px;color:var(--mut)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+footer{background:var(--ink);color:var(--bg)}
+footer a{color:var(--bg)}
+.foot{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:end}
+/* detail */
+.dhead{background:var(--sea);padding-bottom:0}
+.back{display:inline-flex;align-items:center;min-height:44px;font-weight:600;text-decoration:none}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:6px}
+.dstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--ink);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.dstats div{background:var(--bg);padding:12px 14px}
+.dstats b{display:block;font-size:26px;font-weight:800;white-space:nowrap}
+.dstats span{font-size:14px;color:var(--mut)}
+.tabs{display:flex;gap:4px;margin-top:22px;flex-wrap:wrap}
+.tabs button{min-height:46px;padding:0 18px;border:0;border-radius:8px 8px 0 0;background:transparent;font-weight:800;color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--bg)}
+.tabs button:hover{text-decoration:underline}
+.wt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;border:1.5px solid var(--ink);border-radius:10px;padding:12px 14px;margin-bottom:16px;background:var(--card)}
+.wt .ct{font-weight:800;color:var(--mag);white-space:nowrap}
+.wt .nav{display:flex;gap:8px}
+.wt .nav button{min-height:40px;padding:0 14px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-weight:600}
+.wt .nav button.go{background:var(--mag);border-color:var(--mag);color:#fff}
+.steps{display:grid;gap:0;margin-top:18px;border-left:3px solid var(--brown);margin-left:8px}
+.step{position:relative;padding:0 0 26px 26px}
+.step::before{content:"";position:absolute;left:-10px;top:4px;width:17px;height:17px;border-radius:50%;background:var(--bg);border:3px solid var(--brown)}
+.step .wk{font-size:14px;font-weight:800;color:var(--brown)}
+.step h3{font-size:19px;margin:2px 0 6px}
+.step p{max-width:72ch}
+.step .tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-block;font-size:13px;font-weight:600;padding:3px 9px;border-radius:99px;background:var(--sea2);border:1px solid var(--line)}
+.step .out{margin-top:8px;font-size:15px}
+.arch{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin-top:16px}
+.arch div{flex:1 1 140px;padding:14px;border:1.5px solid var(--ink);background:var(--card);position:relative;margin-right:18px;margin-bottom:10px;border-radius:8px}
+.arch div:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;width:16px;height:2px;background:var(--mag)}
+.arch b{display:block;font-size:15px}
+.arch span{font-size:14px;color:var(--mut)}
+.roi{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.sl{display:grid;gap:4px;margin-bottom:16px}
+.sl label{display:flex;justify-content:space-between;gap:10px;font-weight:600;font-size:15px}
+.sl output{font-weight:800;white-space:nowrap}
+input[type=range]{width:100%;height:44px;accent-color:var(--brown)}
+.res{position:sticky;top:80px;border:1.5px solid var(--ink);border-radius:12px;padding:20px;background:var(--card)}
+.res .big{font-size:clamp(40px,6vw,64px);color:var(--brown)}
+.rrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.rrow b{white-space:nowrap}
+.rbar{height:10px;background:var(--line);border-radius:5px;overflow:hidden;grid-column:1/-1}
+.rbar i{display:block;height:100%;background:var(--brown)}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+/* app frame */
+.app{border:1px solid var(--a-ln);border-radius:12px;overflow:hidden;background:var(--a-bg);color:var(--a-ink);font:14px/1.45 Inter,system-ui,sans-serif;box-shadow:0 18px 40px -24px #13242e80}
+.chrome{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--a-sf);border-bottom:1px solid var(--a-ln)}
+.chrome i{width:11px;height:11px;border-radius:50%;background:var(--a-ln)}
+.chrome .url{flex:1;background:var(--a-bg);border-radius:6px;padding:4px 10px;font-size:13px;color:var(--a-mut);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.abody{display:grid;grid-template-columns:200px minmax(0,1fr);min-height:600px}
+.side{background:var(--a-sf);border-right:1px solid var(--a-ln);padding:14px 10px}
+.side .logo{font-weight:700;font-size:15px;padding:4px 8px 14px;display:flex;align-items:center;gap:8px}
+.side .logo i{width:22px;height:22px;border-radius:6px;background:var(--a-acc)}
+.side a{display:block;padding:8px 10px;border-radius:6px;text-decoration:none;color:var(--a-mut);font-weight:500}
+.side a.on{background:var(--a-accbg);color:var(--a-acc);font-weight:600}
+.side .sm{font-size:12px;color:var(--a-mut);padding:16px 10px 4px}
+.main{padding:18px;display:grid;gap:14px;align-content:start}
+.ah{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between}
+.ah h4{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.ah .sub{color:var(--a-mut);font-size:13px}
+.card{background:var(--a-sf);border:1px solid var(--a-ln);border-radius:10px;padding:14px}
+.card h5{margin:0 0 8px;font-size:14px;font-weight:700}
+.ab{min-height:38px;padding:0 14px;border-radius:7px;border:1px solid var(--a-ln);background:var(--a-sf);color:var(--a-ink);font-weight:600;font-size:13px;font-family:Inter,system-ui,sans-serif}
+.ab:hover{border-color:var(--a-acc)}
+.ab.pri{background:var(--a-acc);border-color:var(--a-acc);color:#fff}
+.ab:disabled{opacity:.5;cursor:default}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-w{background:var(--warnbg);color:var(--warn)}.p-b{background:var(--badbg);color:var(--bad)}.p-i{background:var(--a-accbg);color:var(--a-acc)}
+.fl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:34px;padding:0 12px;border-radius:99px;border:1px solid var(--a-ln);background:var(--a-sf);color:var(--a-ink);font:500 13px Inter,sans-serif}
+.seg button.on{background:var(--a-ink);color:var(--a-sf);border-color:var(--a-ink)}
+.app select,.app input[type=text]{min-height:38px;border:1px solid var(--a-ln);border-radius:7px;background:var(--a-sf);color:var(--a-ink);font:16px Inter,sans-serif;padding:0 10px}
+.app table th{font-size:12px;color:var(--a-mut);font-weight:600;border-bottom:1px solid var(--a-ln);padding:8px}
+.app table td{border-bottom:1px solid var(--a-ln);padding:9px 8px;font-size:13px}
+.app tr.rowb{cursor:pointer}
+.app tr.rowb:hover td{background:var(--a-accbg)}
+.app tr.sel td{background:var(--a-accbg)}
+.sbar{display:flex;align-items:center;gap:8px}
+.sbar .t{flex:1;height:6px;background:var(--a-ln);border-radius:3px;overflow:hidden;min-width:40px}
+.sbar .t i{display:block;height:100%;background:var(--a-acc)}
+.sbar b{width:24px;text-align:right}
+.split{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:start}
+.sig{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;padding:9px 0;border-bottom:1px solid var(--a-ln)}
+.sig:last-child{border:0}
+.sig .src{grid-column:2;font-size:12px;color:var(--a-mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
+.kv div{background:var(--a-bg);border-radius:8px;padding:8px 10px}
+.kv span{display:block;font-size:12px;color:var(--a-mut)}
+.kv b{font-size:16px;white-space:nowrap}
+textarea.draft{width:100%;min-height:230px;border:1px solid var(--a-ln);border-radius:8px;background:var(--a-bg);color:var(--a-ink);font:14px/1.55 Inter,sans-serif;padding:10px;resize:vertical}
+.hl{outline:2px solid var(--mag);outline-offset:3px;border-radius:10px;transition:outline-color .3s}
+.prog{display:grid;gap:10px}
+.prog div{display:flex;gap:10px;align-items:center}
+.prog .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--a-ln);flex:none;display:grid;place-items:center;font-size:12px;color:#fff}
+.prog .dot.d{background:var(--ok);border-color:var(--ok)}
+.prog .dot.a{border-color:var(--a-acc);border-top-color:transparent;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pbar{height:8px;background:var(--a-ln);border-radius:4px;overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--a-acc);transition:width .3s}
+.find{border:1px solid var(--a-ln);border-radius:10px;background:var(--a-sf);margin-bottom:10px}
+.find>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;padding:12px 14px;cursor:pointer;min-height:44px}
+.find>button:focus-visible{outline:2px solid var(--a-acc)}
+.find .body{padding:0 14px 14px 14px;border-top:1px solid var(--a-ln)}
+.cite{display:inline-block;font-size:12px;padding:2px 7px;border-radius:5px;background:var(--a-accbg);color:var(--a-acc);margin:4px 4px 0 0;font-weight:500}
+.chat{display:grid;gap:10px}
+.msg{padding:10px 12px;border-radius:10px;max-width:92%}
+.msg.u{background:var(--a-acc);color:#fff;justify-self:end}
+.msg.a{background:var(--a-sf);border:1px solid var(--a-ln)}
+.memo h6{font-size:15px;margin:14px 0 4px;font-weight:700}
+.memo p{margin:0 0 6px}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;align-items:end;height:160px;padding-top:10px}
+.chart .c{position:relative;height:100%;display:flex;align-items:flex-end}
+.chart .c i{display:block;width:100%;background:var(--a-acc);border-radius:3px 3px 0 0}
+.chart .c i.lo{background:var(--warn)}
+.chart .c b{position:absolute;left:-2px;right:-2px;height:2px;background:var(--a-ink)}
+.cx{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;font-size:11px;color:var(--a-mut);text-align:center;margin-top:4px}
+.pc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.pcard{all:unset;box-sizing:border-box;cursor:pointer;background:var(--a-sf);border:1px solid var(--a-ln);border-radius:10px;padding:14px;display:grid;gap:8px}
+.pcard:hover,.pcard:focus-visible{border-color:var(--a-acc)}
+.spark{display:flex;gap:2px;align-items:end;height:34px}
+.spark i{flex:1;background:var(--a-acc);opacity:.75;border-radius:1px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;font-weight:600;z-index:50;transition:transform .3s;max-width:calc(100vw - 32px)}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.sample{font-size:13px;color:var(--mut);margin-top:10px}
+.brand img{height:40px;width:auto}
+.lg-l{display:inline-block}.lg-d{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .lg-l{display:none}:root:not([data-theme=light]) .lg-d{display:inline-block}}
+:root[data-theme=dark] .lg-l{display:none}:root[data-theme=dark] .lg-d{display:inline-block}
+.brand{display:flex;align-items:center;gap:12px}
+.brand .for{padding-left:12px;border-left:1px solid var(--line);font-size:16px}
+footer .flogo{height:44px;width:auto;margin-bottom:14px}
+[hidden]{display:none!important}
+@media(max-width:980px){.case{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.case .c3{grid-column:1/-1}.case .c2{border-right:0}.split{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.hero-grid,.dgrid,.two,.roi{grid-template-columns:minmax(0,1fr)}.abody{grid-template-columns:minmax(0,1fr)}.side{display:flex;flex-wrap:wrap;gap:4px;border-right:0;border-bottom:1px solid var(--a-ln);padding:8px}.side .logo{padding:4px 8px}.side .sm{display:none}.res{position:static}}
+@media(max-width:600px){.case{grid-template-columns:minmax(0,1fr)}.case .c1{border-right:0;border-bottom:1px solid var(--line)}.totals{grid-template-columns:minmax(0,1fr)}.wt{grid-template-columns:minmax(0,1fr)}.gantt{grid-template-columns:minmax(0,1fr)}nav.top .links{display:none}table{font-size:13px}th,td{padding:6px 4px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;text-align:left}.chart .c b{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap"><a class="brand" href="#" aria-label="PraxisIQ for Endeavour, home"><img class="lg-l" src="logo.png" alt="PraxisIQ"><img class="lg-d" src="logo-light.png" alt="PraxisIQ"><span class="for">for Endeavour</span></a><div class="links"><a href="#" data-sec="cases">Use cases</a><a href="#" data-sec="compare">Compare</a><a href="#" data-sec="plan">Rollout</a><a href="#" data-sec="contact">Contact</a></div></div></nav>
+
+<div id="home">
+<header class="band hero">
+ <div class="wrap">
+  <div class="hero-grid">
+   <div>
+    <h1>Three AI builds that compound Endeavour's growth playbook</h1>
+    <p class="lede">Endeavour partners with founder- and family-owned companies across the West, often years before a deal, and grows earnings rather than leverage. These three builds put AI where that model earns its returns: finding founders early, diligencing faster, and giving portfolio CEOs better reporting with less work.</p>
+   </div>
+   <div class="totals" id="totals"></div>
+  </div>
+ </div>
+ <svg class="land" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--brown)"/><stop offset="1" stop-color="var(--ink)"/></linearGradient></defs>
+  <circle cx="930" cy="70" r="40" fill="var(--bg)" opacity=".8"/>
+  <path d="M0 190 L120 120 L200 160 L330 70 L420 140 L520 90 L640 150 L760 60 L860 130 L980 85 L1090 150 L1200 110 V300 H0Z" fill="var(--sea2)"/>
+  <path d="M330 70 L360 92 L345 90 L330 100 L318 88Z M760 60 L792 86 L775 83 L760 95 L745 82Z" fill="var(--bg)"/>
+  <path d="M0 230 L90 180 L190 215 L300 160 L410 205 L520 150 L640 210 L740 170 L850 215 L960 160 L1080 205 L1200 175 V300 H0Z" fill="var(--brown)" opacity=".55"/>
+  <path d="M0 265 L140 220 L260 250 L400 205 L540 245 L680 215 L820 255 L960 220 L1100 250 L1200 230 V300 H0Z" fill="url(#g1)"/>
+  <g fill="none" stroke="var(--bg)" stroke-opacity=".35" stroke-width="1.2" id="contours"></g>
+  <path d="M150 262 C 260 230, 300 250, 380 232 S 560 250, 640 236 S 820 262, 900 240 S 1050 252, 1120 244" fill="none" stroke="var(--mag)" stroke-width="3" stroke-dasharray="8 7"/>
+  <g id="flags"></g>
+ </svg>
+</header>
+
+<section class="band" id="cases"><div class="wrap">
+ <h2>The three use cases</h2>
+ <p class="mut" style="margin:8px 0 22px;max-width:70ch">Each one has a clickable prototype you can walk a partner through, a week-by-week build plan, and an ROI model you can change live.</p>
+ <div class="cases" id="caselist"></div>
+</div></section>
+
+<section class="band" id="compare" style="background:var(--sea2)"><div class="wrap">
+ <h2>Diligence Copilot pays back fastest. Founder Radar is worth the most.</h2>
+ <div class="scroll" style="margin-top:20px"><table class="stack" id="cmp"></table></div>
+ <p class="sample">ROI figures are planning estimates built on the assumptions shown in each use case's ROI model, not Endeavour data. Adjust them in the ROI tab.</p>
+</div></section>
+
+<section class="band" id="plan"><div class="wrap two">
+ <div>
+  <h2>A 16-week path to all three</h2>
+  <p style="margin-top:14px">Start with the Diligence Copilot: it uses one data room, needs no portfolio integrations, and proves accuracy on a live deal. Portfolio Pulse follows with three pilot companies. Founder Radar runs alongside, calibrated against Endeavour's own 70+ past partnerships so the score learns what "ready" looked like before each deal.</p>
+  <p style="margin-top:12px">Every build keeps a partner or CFO approving outputs. Nothing goes to a founder or a board without a person signing off.</p>
+ </div>
+ <div><div class="gscale"><span>Week 1</span><span>Week 8</span><span>Week 16</span></div><div class="gantt" id="gantt"></div></div>
+</div></section>
+
+<footer class="band" id="contact"><div class="wrap foot">
+ <div><img class="flogo" src="logo-light.png" alt="PraxisIQ"><h2>Walk through a prototype together</h2><p style="margin-top:10px;max-width:60ch">John Shaw, CEO, PraxisIQ, Austin, Texas. Email john@praxisiq.ai</p></div>
+ <div><p style="font-size:14px;opacity:.8;max-width:46ch">Research drawn from endeavour.com (approach, focus areas, case studies). Prototype companies, people and figures are fictional sample data.</p></div>
+</div></footer>
+</div>
+
+<div id="detail" hidden></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const money=n=>n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+Math.round(n/1e3)+'K';
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)};
+
+/* ---------- use case data ---------- */
+const UC=[
+{id:'sourcing',name:'Founder Radar',tag:'Proprietary deal sourcing',weeks:7,
+ pain:'Endeavour wins by knowing founders years before a sale, across four offices and four sectors. Today that depends on partner memory and scattered CRM notes. Succession signals (a 70-year-old founder, a first outside CFO, a new plant permit) surface late, often when a banker already has the deal.',
+ painPts:['Thousands of Western founder-owned companies, a handful of partners','Signals live in state filings, permits, job posts and press','Relationship history split across inboxes and CRM'],
+ sol:'An agent that watches every founder- and family-owned company that fits Endeavour’s criteria, scores transition readiness weekly from sourced signals, and drafts a personal note in the partner’s voice. The partner approves, it logs to CRM and books the visit.',
+ roiType:'Revenue lift: entry value captured',
+ inputs:[{id:'d',l:'Extra proprietary deals a year',min:.25,max:1.5,step:.25,v:.5,f:v=>v},{id:'e',l:'Average EBITDA at entry',min:4,max:20,step:1,v:8,f:v=>'$'+v+'M'},{id:'m',l:'Multiple saved vs an auction',min:.25,max:2,step:.25,v:1,f:v=>v+'x'},{id:'h',l:'Associate hours saved a week',min:5,max:30,step:1,v:15,f:v=>v+' h'},{id:'r',l:'Loaded cost per hour',min:100,max:300,step:10,v:150,f:v=>'$'+v}],
+ calc:v=>[['Entry value captured on proprietary deals',v.d*v.e*v.m*1e6],['Research time freed for deal teams',v.h*48*v.r]],
+ arch:[['Sources','State filings, permits, job posts, news, data providers'],['Signal agent','Claude classifies and sources every signal'],['Readiness score','Calibrated on 70+ past partnerships'],['Radar app','Weekly ranked list by office'],['CRM','Notes, touches and visits written back']],
+ build:[
+ ['Week 1','Encode the target universe','Turn Endeavour’s criteria into a spec: Western HQ, founder, family or employee owned, business services, consumer, healthcare or industrials, and the stated size range. Pull 2,000 to 3,000 companies from a data provider and state business registries.',['Grata or PitchBook export','State SOS registries','Postgres'],'A deduplicated target universe with owner type, sector, location and size.'],
+ ['Weeks 1–2','Connect relationship history','Read CRM records plus email and calendar metadata (not bodies) for each partner to compute last touch, number of touches and owning partner.',['CRM API','Gmail / M365 metadata'],'A warmth field on every company and a partner owner.'],
+ ['Weeks 2–3','Build the signal collectors','Scheduled jobs fetch filings, permits, executive job posts and news. Claude reads each item, assigns a signal type (succession, capital need, expansion, competitor exit) and stores the source link.',['Claude API','Scheduled workers','Web search APIs'],'Every signal is typed, dated and traceable to a source.'],
+ ['Weeks 3–4','Calibrate the readiness score','Weight succession, capital need, fit and warmth. Back-test against Endeavour’s past partnerships: what signals existed 12 to 24 months before each deal? Tune weights until past deals rank in the top decile.',['Python','Past deal list'],'A score with a written rationale per company.'],
+ ['Weeks 4–5','Draft outreach in the partner’s voice','Claude learns each partner’s tone from a sample of sent notes and drafts a short founder note that references what changed. Drafts only: the partner edits and sends.',['Claude API','Voice profile per partner'],'One-click drafts with the signal cited.'],
+ ['Weeks 5–6','Ship the Radar app and CRM write-back','A weekly ranked list by office and sector, a company page with sourced signals, and buttons that log the touch and propose a visit date.',['React','CRM write API','Calendar API'],'The working Radar used in the Monday partner meeting.'],
+ ['Week 7','Pilot with one office','Run with the Portland team for a month. Track new founder conversations, meetings booked and hours saved, then roll to Seattle, LA and Denver.',['Usage analytics'],'Pilot readout with go or no-go for all offices.']]},
+{id:'diligence',name:'Diligence Copilot',tag:'Data room to IC memo',weeks:5,
+ pain:'Every deal that reaches a data room means hundreds of contracts, financials and reports read by a small team on a tight clock. Change-of-control clauses, customer concentration and EBITDA add-back gaps are found late, and the IC memo first draft takes one to two weeks.',
+ painPts:['400+ documents per data room','Red flags buried in customer contracts','IC memo drafted from scratch every time'],
+ sol:'A private copilot that reads the whole data room, extracts terms with page-level citations, cross-checks the CIM against the QoE and contracts, ranks red flags, answers questions in plain English, and drafts the IC memo in Endeavour’s template.',
+ roiType:'Cost saving: team hours and advisor spend',
+ inputs:[{id:'n',l:'Deals reaching diligence a year',min:4,max:30,step:1,v:12,f:v=>v},{id:'h',l:'Team hours saved per deal',min:40,max:250,step:10,v:120,f:v=>v+' h'},{id:'r',l:'Blended deal team cost per hour',min:150,max:400,step:10,v:250,f:v=>'$'+v},{id:'c',l:'Closed deals a year',min:1,max:8,step:1,v:4,f:v=>v},{id:'s',l:'Third-party spend per closed deal',min:100,max:800,step:25,v:400,f:v=>'$'+v+'K'},{id:'p',l:'Reduction in third-party scope',min:0,max:30,step:1,v:15,f:v=>v+'%'}],
+ calc:v=>[['Deal team hours returned',v.n*v.h*v.r],['Narrower advisor scope on closed deals',v.c*v.s*1e3*v.p/100]],
+ arch:[['Data room','Bulk export or connector'],['Parse and classify','OCR, taxonomy, page references'],['Extract and cross-check','Schemas per document type'],['Findings and Q&A','Every answer cited to a page'],['IC memo','Endeavour template, partner edits']],
+ build:[
+ ['Week 1','Stand up a private environment','Claude runs inside Endeavour’s own cloud account with no training on its data. Connect to the virtual data room by connector or bulk export.',['Claude on AWS Bedrock','VDR export','S3 with encryption'],'A secure workspace per deal.'],
+ ['Weeks 1–2','Build the document pipeline','OCR scanned files, classify every document into a diligence taxonomy (customer contracts, leases, HR, QoE, quality), and split into chunks that keep file name and page number.',['Textract or Unstructured','Claude for classification'],'An indexed data room with page-level references.'],
+ ['Weeks 2–3','Write extraction schemas','For customer contracts: term, renewal, termination for convenience, change of control, pricing. For financials: revenue by customer and channel, add-backs. For leases: term, landlord, related parties.',['Claude structured outputs','JSON schemas'],'A contract and financial fact table with citations.'],
+ ['Week 3','Encode Endeavour’s red-flag checklist','Rules that compare CIM against QoE against contracts: concentration above 20%, consent rights on change of control, add-back gaps, related-party leases, open regulatory findings.',['Rules engine','Partner checklist'],'A ranked findings list, each with evidence.'],
+ ['Weeks 3–4','Add cited Q&A','Retrieval plus Claude answers that quote the source page and say so when the data room doesn’t contain the answer.',['Vector index','Claude API'],'A chat the deal team trusts because every claim links to a page.'],
+ ['Weeks 4–5','Generate the IC memo and back-test','Draft the memo in Endeavour’s format, then run the copilot on two closed deals and compare its findings to what the team found by hand.',['Docx template','Back-test report'],'A measured accuracy and hours-saved readout.']]},
+{id:'portfolio',name:'Portfolio Pulse',tag:'Custom reporting and value creation',weeks:8,
+ pain:'Endeavour promises custom reporting built around what each management team values, not a standard template. Across roughly 15 companies on different ERPs, that means controllers rebuild monthly packs by hand, board prep takes days, and a slipping KPI shows up a month late.',
+ painPts:['Different ERPs and charts of accounts per company','Controllers spend days on each monthly pack','Variances explained after the fact'],
+ sol:'Read-only connectors pull each company’s books overnight into one metric layer. An agent explains variances down to the customer or SKU, drafts the board pack in each company’s own format, and suggests value-creation levers sized from the company’s data.',
+ roiType:'Cost saving plus EBITDA lift',
+ inputs:[{id:'n',l:'Portfolio companies',min:5,max:25,step:1,v:15,f:v=>v},{id:'d',l:'Reporting days saved a month, per company',min:1,max:6,step:.5,v:3,f:v=>v+' d'},{id:'r',l:'Finance cost per day',min:600,max:1500,step:50,v:1000,f:v=>'$'+v},{id:'e',l:'Average EBITDA per company',min:3,max:20,step:1,v:8,f:v=>'$'+v+'M'},{id:'u',l:'EBITDA lift from levers acted on',min:0,max:3,step:.25,v:1,f:v=>v+'%'}],
+ calc:v=>[['Finance team time returned',v.n*v.d*12*v.r],['Run-rate EBITDA from levers',v.n*v.e*1e6*v.u/100]],
+ arch:[['ERPs','NetSuite, QuickBooks, Sage Intacct, Dynamics'],['Sync and map','Chart-of-accounts mapping reviewed by controller'],['Metric layer','Plan vs actual, DSO, margin, cash'],['Variance agent','Explains drivers down to customer'],['Board pack','Each company’s own format']],
+ build:[
+ ['Week 1','Inventory what each CEO already reports','Meet each CFO to capture the metrics, format and cadence they value. The point is to honour custom reporting, not replace it with a template.',['Interviews','Metric catalogue'],'A per-company KPI spec.'],
+ ['Weeks 1–3','Connect the ERPs read-only','Nightly syncs from each system into one warehouse. Claude proposes a chart-of-accounts mapping per company; the controller approves it once.',['NetSuite, QuickBooks, Sage Intacct, Dynamics APIs','Snowflake or Postgres'],'Clean monthly actuals and plan for every company.'],
+ ['Weeks 3–4','Build the metric layer','Revenue, gross margin, EBITDA, DSO, DPO, inventory turns and cash, each with plan and prior year.',['dbt','Metric definitions'],'One trusted number for every KPI.'],
+ ['Weeks 4–5','Add the variance agent','Thresholds flag misses; Claude drills into transactions and customers to explain the driver in two sentences with the numbers behind it.',['Claude API','SQL tools'],'Exceptions explained the morning books close.'],
+ ['Weeks 5–6','Generate board packs','Narrative, charts and exceptions in each company’s format. The CFO edits and approves before anything goes to the board.',['Docx and slides export','Approval flow'],'Board packs drafted in hours, not days.'],
+ ['Weeks 6–7','Build the lever library','Pricing, working capital, procurement and labour levers, each sized from the company’s own data so operating partners can bring specifics.',['Lever playbooks','Claude API'],'A ranked lever list per company with dollar impact.'],
+ ['Week 8','Pilot with three companies','Run two month-end closes with three CFOs, measure days saved and accuracy, then add the rest of the portfolio.',['Usage analytics'],'Pilot readout and rollout plan.']]}
+];
+const roiVals={};UC.forEach(u=>{roiVals[u.id]={};u.inputs.forEach(i=>roiVals[u.id][i.id]=i.v)});
+const total=u=>u.calc(roiVals[u.id]).reduce((a,b)=>a+b[1],0);
+
+/* ---------- home ---------- */
+function drawHome(){
+ const sum=UC.reduce((a,u)=>a+total(u),0);
+ $('#totals').innerHTML=`<div><b>${money(sum)}</b><span>combined annual value</span></div><div><b>5–8 wks</b><span>to each working pilot</span></div><div><b>3</b><span>prototypes to click through</span></div>`;
+ $('#caselist').innerHTML=UC.map(u=>{const t=total(u);return `<article class="case">
+ <div class="c1"><span class="flag"><i></i>${u.tag}</span><h3>${u.name}</h3><p class="lbl">Pain point</p><p>${u.pain}</p></div>
+ <div class="c2"><p class="lbl">Solution</p><p>${u.sol}</p><ul>${u.painPts.map(p=>`<li>Solves: ${p.charAt(0).toLowerCase()+p.slice(1)}</li>`).join('')}</ul></div>
+ <div class="c3"><div><p class="lbl">Potential ROI</p><div class="big">${money(t)}<span style="font-size:16px;font-weight:600"> / yr</span></div><p class="mut" style="font-size:14px">${u.roiType}</p></div>
+ <div><p class="lbl">Time to build</p><b>${u.weeks} weeks</b><div class="weeks">${Array.from({length:10},(_,i)=>`<i class="${i<u.weeks?'on':''}"></i>`).join('')}</div></div>
+ <div class="acts"><a class="btn" href="#${u.id}">Open prototype</a><a class="btn ghost" href="#${u.id}" data-tab="build">Build guide</a></div></div></article>`}).join('');
+ $('#cmp').innerHTML=`<thead><tr><th>Use case</th><th>Value type</th><th class="n">Annual value</th><th class="n">Weeks</th><th>Data needed</th><th>First proof point</th></tr></thead><tbody>`+
+ [['Revenue lift','CRM, data provider, public filings','One new founder relationship a month'],['Cost saving','One live data room','Findings matched on a closed deal'],['Cost saving + EBITDA','Read-only ERP access','A board pack drafted the day books close']].map((r,i)=>{const u=UC[i];return `<tr><td><b>${u.name}</b></td><td>${r[0]}</td><td class="n">${money(total(u))}</td><td class="n">${u.weeks}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`}).join('')+'</tbody>';
+ const G=[['Diligence Copilot',0,5,''],['Portfolio Pulse',4,12,''],['Founder Radar',7,14,''],['Pilots and rollout',12,16,'p']];
+ $('#gantt').innerHTML=G.map(g=>`<b style="font-size:15px">${g[0]}</b><div class="track"><div class="bar ${g[3]}" style="left:${g[1]/16*100}%;width:${(g[2]-g[1])/16*100}%">Wk ${g[1]+1}–${g[2]}</div></div>`).join('');
+}
+// landscape contours and flags
+{let c='';for(let k=0;k<7;k++){const y=236+k*9;let d=`M0 ${y}`;for(let x=0;x<=1200;x+=60){d+=` L${x} ${y+Math.sin(x/90+k)*6+Math.cos(x/37)*3}`}c+=`<path d="${d}"/>`}$('#contours').innerHTML=c;
+ $('#flags').innerHTML=[[380,232],[640,236],[900,240]].map(([x,y])=>`<line x1="${x}" y1="${y}" x2="${x}" y2="${y-46}" stroke="var(--bg)" stroke-width="3"/><path d="M${x} ${y-46} L${x+30} ${y-37} L${x} ${y-28}Z" fill="var(--mag)"/><ellipse cx="${x}" cy="${y+2}" rx="10" ry="3" fill="var(--ink)" opacity=".5"/>`).join('')}
+
+/* ---------- prototypes ---------- */
+const P={};
+/* Founder Radar */
+{
+const C=[
+{id:'cedar',name:'Cedar Ridge Millwork',city:'Eugene',st:'OR',reg:'Pacific NW',sec:'Industrials',rev:62,emp:310,score:91,delta:17,fn:'Dale Hendricks',own:'Founder, 71. Children not in the business.',parts:[95,82,90,88],partner:'J. Alvarez',office:'Portland',last:'14 months ago',touch:3,travel:'1 h 50 m drive',hook:'Congratulations on the Springfield plant permit. Adding 80,000 square feet is a big vote of confidence in the next decade.',
+ sig:[['Succession','Founder turned 71; no successor named in the annual report','Oregon Secretary of State filing · Oct 2026'],['Finance hire','First outside CFO hired, previously at a Big Four firm','LinkedIn · Oct 2026'],['Expansion','Permit filed for an 80,000 sq ft second plant','Lane County permits · Nov 2026'],['Market','Nearest regional competitor acquired by a strategic buyer','Trade press · Aug 2026']]},
+{id:'front',name:'Front Range Comfort Services',city:'Denver',st:'CO',reg:'Mountain',sec:'Business services',rev:48,emp:260,score:86,delta:9,fn:'Maria Ostrowski',own:'Founder and spouse own 100%.',parts:[84,88,86,80],partner:'K. Brennan',office:'Denver',last:'5 months ago',touch:6,travel:'25 m drive',hook:'I saw the new Colorado Springs branch opened this fall. That is three new markets in two years.',
+ sig:[['Expansion','Third new branch in 24 months','Company press release · Sep 2026'],['Capital need','Job posts for 40 technicians, above current fleet size','Indeed · Nov 2026'],['Succession','COO role posted, reporting to founder','LinkedIn · Oct 2026']]},
+{id:'sawtooth',name:'Sawtooth Provisions',city:'Boise',st:'ID',reg:'Pacific NW',sec:'Consumer',rev:71,emp:190,score:82,delta:4,fn:'Tom Reyes',own:'Second-generation family, three siblings.',parts:[80,85,84,76],partner:'J. Alvarez',office:'Portland',last:'9 months ago',touch:4,travel:'1 h 15 m flight',hook:'Congratulations on landing national distribution. Taking the brand beyond the Mountain West is a big step.',
+ sig:[['Capital need','New national grocery listing announced','Trade press · Oct 2026'],['Succession','One sibling stepped back from operations','Local business journal · Jul 2026'],['Capacity','Co-packer contract RFP published','Industry board · Sep 2026']]},
+{id:'crest',name:'Pacific Crest Veterinary Group',city:'Tacoma',st:'WA',reg:'Pacific NW',sec:'Healthcare',rev:39,emp:240,score:78,delta:-2,fn:'Dr. Anne Liu',own:'Founder-owned, 14 clinics.',parts:[70,80,82,78],partner:'S. Patel',office:'Seattle',last:'3 months ago',touch:7,travel:'45 m drive',hook:'Fourteen clinics is a milestone, and I heard the new training program is drawing vets from out of state.',
+ sig:[['Market','Two regional consolidators active in the county','Trade press · Sep 2026'],['Capital need','Two clinic leases signed for 2027','County records · Oct 2026']]},
+{id:'sierra',name:'Sierra Fleet Services',city:'Reno',st:'NV',reg:'Mountain',sec:'Industrials',rev:55,emp:280,score:73,delta:6,fn:'Glen Morrow',own:'Founder, 66.',parts:[78,66,74,60],partner:'R. Chen',office:'Los Angeles',last:'Never contacted',touch:0,travel:'1 h 30 m flight',hook:'Your team’s growth with the distribution centres around Reno has been impressive to watch.',
+ sig:[['Succession','Founder, 66, gave interview about "the next chapter"','Reno Gazette-Journal · Nov 2026'],['Capital need','Fleet financing UCC filing','Nevada SOS · Aug 2026']]},
+{id:'golden',name:'Golden State Benefits Admin',city:'Sacramento',st:'CA',reg:'California',sec:'Business services',rev:34,emp:150,score:69,delta:0,fn:'Priya Nair',own:'Employee-owned (ESOP), 2014.',parts:[60,72,80,64],partner:'R. Chen',office:'Los Angeles',last:'2 years ago',touch:2,travel:'1 h 20 m flight',hook:'Congratulations on ten years as an employee-owned company.',
+ sig:[['Succession','ESOP repurchase obligation rising','Form 5500 · 2025'],['Expansion','Software platform migration announced','Company blog · Jun 2026']]},
+{id:'ponder',name:'Ponderosa Outdoor Co.',city:'Bozeman',st:'MT',reg:'Mountain',sec:'Consumer',rev:41,emp:120,score:64,delta:3,fn:'Will Tanner',own:'Founder and early investors.',parts:[55,74,70,58],partner:'K. Brennan',office:'Denver',last:'1 year ago',touch:1,travel:'1 h 40 m flight',hook:'The new pack line looks terrific, and it is good to see it in REI stores.',
+ sig:[['Capital need','Wholesale doors up 60% year over year','Trade show listing · Sep 2026']]},
+{id:'wasatch',name:'Wasatch Industrial Coatings',city:'Salt Lake City',st:'UT',reg:'Mountain',sec:'Industrials',rev:58,emp:200,score:57,delta:-5,fn:'Brent Larsen',own:'Family, third generation.',parts:[50,60,72,40],partner:'K. Brennan',office:'Denver',last:'Never contacted',touch:0,travel:'1 h 10 m flight',hook:'Seventy years in Salt Lake City is quite a run.',
+ sig:[['Market','Largest customer announced a plant closure','Utah business press · Oct 2026']]}];
+const r={sec:'All',reg:'All',q:'',sel:null,drafted:false,logged:false};
+const sc=s=>s>=80?'p-ok':s>=65?'p-i':'p-w';
+P.sourcing={url:'radar.praxisiq.ai/endeavour/this-week',reset(){Object.assign(r,{sec:'All',reg:'All',q:'',sel:null,drafted:false,logged:false})},
+render(el){
+ const list=C.filter(c=>(r.sec==='All'||c.sec===r.sec)&&(r.reg==='All'||c.reg===r.reg)&&(c.name+c.city).toLowerCase().includes(r.q.toLowerCase()));
+ const s=C.find(c=>c.id===r.sel);
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>Founder Radar</div><a href="#" class="on" onclick="return false">This week</a><a href="#" onclick="return false">Relationships</a><a href="#" onclick="return false">Signals feed</a><a href="#" onclick="return false">Outreach drafts</a><div class="sm">Offices</div><a href="#" onclick="return false">Portland · Seattle</a><a href="#" onclick="return false">Los Angeles · Denver</a></aside>
+ <div class="main"><div class="ah"><div><h4>This week’s radar</h4><div class="sub">2,418 founder- and family-owned companies tracked · re-scored Mon, Nov 30</div></div><span class="pill p-i">23 new signals this week</span></div>
+ <div class="fl"><div class="seg" id="rsec">${['All','Industrials','Consumer','Healthcare','Business services'].map(x=>`<button class="${r.sec===x?'on':''}" data-v="${x}">${x}</button>`).join('')}</div>
+ <select id="rreg" aria-label="Region">${['All','Pacific NW','California','Mountain'].map(x=>`<option ${r.reg===x?'selected':''}>${x}</option>`).join('')}</select>
+ <input type="text" id="rq" placeholder="Search company or city" value="${r.q}" aria-label="Search"></div>
+ <div class="${s?'split':''}"><div class="card scroll" style="padding:4px 8px"><table><thead><tr><th>Company</th><th>Location</th><th class="n">Revenue</th><th>Readiness</th><th class="n">7-day</th></tr></thead><tbody>
+ ${list.map(c=>`<tr class="rowb ${r.sel===c.id?'sel':''}" data-id="${c.id}" tabindex="0"><td><b>${c.name}</b><br><span style="color:var(--a-mut)">${c.sec}</span></td><td class="nw">${c.city}, ${c.st}</td><td class="n">$${c.rev}M</td><td><div class="sbar"><div class="t"><i style="width:${c.score}%"></i></div><b>${c.score}</b></div></td><td class="n" style="color:${c.delta>0?'var(--ok)':c.delta<0?'var(--bad)':'var(--a-mut)'}">${c.delta>0?'+':''}${c.delta}</td></tr>`).join('')||'<tr><td colspan="5">No companies match these filters.</td></tr>'}
+ </tbody></table></div>
+ ${s?`<div style="display:grid;gap:12px" id="rdet"><div class="card"><div class="ah"><div><h4 style="font-size:17px">${s.name}</h4><div class="sub">${s.city}, ${s.st} · ${s.sec} · ${s.emp} employees</div></div><span class="pill ${sc(s.score)}">Readiness ${s.score}</span></div>
+ <p style="margin:8px 0">${s.own} Contact: ${s.fn}.</p>
+ ${['Succession','Capital need','Fit with criteria','Relationship warmth'].map((l,i)=>`<div class="sbar" style="margin:4px 0"><span style="width:120px;font-size:12px;color:var(--a-mut)">${l}</span><div class="t"><i style="width:${s.parts[i]}%"></i></div><b>${s.parts[i]}</b></div>`).join('')}</div>
+ <div class="card" id="rsig"><h5>Why now: sourced signals</h5>${s.sig.map(g=>`<div class="sig"><span class="pill p-i">${g[0]}</span><span>${g[1]}</span><span class="src">${g[2]}</span></div>`).join('')}</div>
+ <div class="card"><h5>Relationship</h5><div class="kv"><div><span>Owner</span><b>${s.partner}</b></div><div><span>Last touch</span><b>${s.last}</b></div><div><span>Touches</span><b>${s.touch}</b></div><div><span>From ${s.office}</span><b>${s.travel}</b></div></div></div>
+ <div class="card" id="rdraft"><h5>Founder note</h5>${r.drafted?`<textarea class="draft" id="rtext" aria-label="Draft note"></textarea><div class="fl" style="margin-top:8px"><button class="ab pri" id="rlog" ${r.logged?'disabled':''}>${r.logged?'Logged and visit proposed':'Approve, log to CRM and propose visit'}</button><button class="ab" id="rre">Regenerate</button></div>`:`<p style="color:var(--a-mut);margin:0 0 8px">Drafted in ${s.partner}’s voice from this week’s signals. Nothing is sent without approval.</p><button class="ab pri" id="rgen">Draft note</button>`}</div></div>`:''}</div></div></div>`;
+ el.querySelectorAll('#rsec button').forEach(b=>b.onclick=()=>{r.sec=b.dataset.v;P.sourcing.render(el)});
+ el.querySelector('#rreg').onchange=e=>{r.reg=e.target.value;P.sourcing.render(el)};
+ const q=el.querySelector('#rq');q.oninput=e=>{r.q=e.target.value;P.sourcing.render(el);const n=el.querySelector('#rq');n.focus();n.setSelectionRange(n.value.length,n.value.length)};
+ el.querySelectorAll('tr.rowb').forEach(t=>{const go=()=>{r.sel=t.dataset.id;r.drafted=false;r.logged=false;P.sourcing.render(el)};t.onclick=go;t.onkeydown=e=>{if(e.key==='Enter')go()}});
+ const g=el.querySelector('#rgen');if(g)g.onclick=()=>P.sourcing.draft(el);
+ const re=el.querySelector('#rre');if(re)re.onclick=()=>P.sourcing.draft(el);
+ const lg=el.querySelector('#rlog');if(lg)lg.onclick=()=>P.sourcing.log(el);
+ const ta=el.querySelector('#rtext');if(ta&&s)ta.value=note(s);
+},
+draft(el){const s=C.find(c=>c.id===r.sel);if(!s)return;r.drafted=true;r.logged=false;this.render(el);const ta=el.querySelector('#rtext'),full=note(s);let i=0;ta.value='';const t=setInterval(()=>{i+=6;ta.value=full.slice(0,i);if(i>=full.length)clearInterval(t)},16)},
+log(el){r.logged=true;const s=C.find(c=>c.id===r.sel);const ta=el.querySelector('#rtext');const v=ta?ta.value:'';this.render(el);const t2=el.querySelector('#rtext');if(t2)t2.value=v;toast(`Logged to CRM and proposed a visit to ${s.city} for ${s.partner}`)},
+steps:[
+ ['Every Monday the Radar re-scores about 2,400 Western founder-owned companies that fit Endeavour’s criteria. This is this week’s list, ranked by transition readiness.',el=>{P.sourcing.reset();P.sourcing.render(el)}],
+ ['Narrow it the way a partner would: Industrials only.',el=>{r.sec='Industrials';r.sel=null;P.sourcing.render(el)}],
+ ['Open Cedar Ridge Millwork. Its score jumped 17 points this week.',el=>{r.sel='cedar';r.drafted=false;P.sourcing.render(el)}],
+ ['Every signal has a source. The founder is 71, just hired a first outside CFO and filed for a second plant.',el=>hl(el,'#rsig')],
+ ['Draft a note in the partner’s voice that references what changed. The partner edits it; nothing sends on its own.',el=>{P.sourcing.draft(el);setTimeout(()=>hl(el,'#rdraft'),50)}],
+ ['Approve it: the touch logs to CRM and a visit is proposed, under two hours from the Portland office.',el=>{if(!r.drafted)P.sourcing.draft(el);P.sourcing.log(el)}]]};
+function note(s){return `${s.fn.split(' ')[0]==='Dr.'?s.fn.split(' ').slice(0,2).join(' '):s.fn.split(' ')[0]},\n\n${s.hook}\n\nWe have followed ${s.name} for a while, and I’d enjoy hearing how you’re thinking about the next ten years for the business and the team. Since 1991 Endeavour has partnered with founder- and family-owned companies across the West, usually for five to twelve years and with modest debt, so the company keeps its name, its people and its culture.\n\nI’ll be in ${s.city} in the next few weeks. Would you have an hour for coffee? No agenda beyond catching up.\n\nBest,\n${s.partner}`}
+}
+/* Diligence Copilot */
+{
+const F=[['High','Customer concentration','Top customer (a regional grocery chain) is 31% of FY25 revenue. Its supply agreement renews March 2027 and allows termination for convenience on 90 days’ notice.',['Customer MSA, Fresh Harvest Markets §12.2, p.14','FY25 revenue by customer.xlsx, row 4','CIM p.22']],
+['High','Change-of-control consent','3 of the top 10 customer contracts (44% of revenue combined) require customer consent on a change of control.',['Fresh Harvest MSA §18.1, p.19','Valley Co-op agreement §9.4, p.7','Northgate supply terms §11, p.5']],
+['Medium','EBITDA bridge gap','CIM adjusted EBITDA of $11.2M versus QoE of $10.4M. The $0.8M gap is an owner compensation add-back the QoE did not accept.',['CIM p.31','QoE draft, Schedule 2, p.9']],
+['Medium','Food safety history','Two FDA Form 483 observations at the Fresno plant in 2024, both closed with corrective actions documented.',['FDA 483, Mar 2024','CAPA log 2024.pdf, p.2–4']],
+['Low','Related-party lease','Main facility leased from the founder’s family trust; lease ends 2028 with no renewal option.',['Facility lease §3, p.2','Org chart and ownership.pdf']],
+['Low','Key-person coverage','Plant manager and VP Sales are not under non-compete or non-solicit agreements.',['Employment agreements folder (2 files)']]];
+const Q=[['What is revenue by channel, and how fast is each growing?','Retail grocery is $52.1M (62%), up 9% year over year; foodservice is $21.8M (26%), up 14%; private label is $10.1M (12%), down 3%. Foodservice growth is concentrated in two distributors.',['FY25 revenue by channel.xlsx','CIM p.18']],
+['Are there any related-party transactions?','Yes, two. The Fresno facility is leased from the founder’s family trust at $1.4M a year, about 8% above the county comparable. A trucking firm owned by the founder’s brother carried $0.6M of freight in FY25.',['Facility lease p.2','AP vendor list FY25, row 37','QoE Schedule 5']],
+['Which customer contracts expire in the next 18 months?','Four contracts covering 39% of revenue: Fresh Harvest (Mar 2027), Valley Co-op (Jun 2027), Coastal Foodservice (Jan 2027) and Sun Basin (Apr 2027). Two have auto-renewal.',['Contract fact table: 118 contracts reviewed']]];
+const d={ph:'room',pct:0,stage:0,tab:'find',open:0,asked:[],memo:false};
+const ST=['Classifying 412 documents','Extracting 3,118 terms and figures','Cross-checking CIM, QoE and contracts','Ranking findings and drafting summary'];
+let timer;
+P.diligence={url:'copilot.praxisiq.ai/endeavour/project-cascade',reset(){clearInterval(timer);Object.assign(d,{ph:'room',pct:0,stage:0,tab:'find',open:0,asked:[],memo:false})},
+render(el){
+ const head=`<div class="ah"><div><h4>Project Cascade</h4><div class="sub">Summit Valley Foods · Fresno, CA · $84M revenue · data room opened Nov 24</div></div>${d.ph==='done'?'<span class="pill p-ok">Analysis complete · 6 min 12 s</span>':''}</div>`;
+ let body='';
+ if(d.ph==='room'){const fo=[['Financials',63],['Customer contracts',118],['Supplier contracts',47],['Legal and corporate',52],['Operations and quality',71],['HR and benefits',39],['Real estate',22]];
+  body=`<div class="split"><div class="card"><h5>Data room · 412 documents</h5><table><tbody>${fo.map(f=>`<tr><td>${f[0]}</td><td class="n">${f[1]} files</td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h5>What the copilot will do</h5><p>Read every document, extract terms with page citations, check the CIM against the QoE and contracts, and rank findings against Endeavour’s red-flag checklist.</p><p style="color:var(--a-mut);margin:8px 0 12px">Runs in Endeavour’s private cloud. No data is used for training.</p><button class="ab pri" id="drun">Run copilot</button></div></div>`}
+ else if(d.ph==='run'){body=`<div class="card"><h5>Analysing data room</h5><div class="pbar" style="margin:6px 0 14px"><i style="width:${d.pct}%"></i></div><div class="prog">${ST.map((s,i)=>`<div><span class="dot ${i<d.stage?'d':i===d.stage?'a':''}">${i<d.stage?'✓':''}</span>${s}</div>`).join('')}</div></div>`}
+ else{const t=[['find','Findings (6)'],['ask','Ask the data room'],['memo','IC memo']];
+  body=`<div class="seg" role="tablist">${t.map(x=>`<button class="${d.tab===x[0]?'on':''}" data-t="${x[0]}">${x[1]}</button>`).join('')}</div>`;
+  if(d.tab==='find')body+=`<div class="kv"><div><span>High</span><b style="color:var(--bad)">2</b></div><div><span>Medium</span><b style="color:var(--warn)">2</b></div><div><span>Low</span><b>2</b></div><div><span>Contracts reviewed</span><b>118 of 118</b></div></div><div id="dfind">${F.map((f,i)=>`<div class="find"><button data-i="${i}" aria-expanded="${d.open===i}"><span class="pill ${f[0]==='High'?'p-b':f[0]==='Medium'?'p-w':'p-i'}">${f[0]}</span><b>${f[1]}</b><span>${d.open===i?'−':'+'}</span></button>${d.open===i?`<div class="body"><p style="margin:10px 0 4px">${f[2]}</p>${f[3].map(c=>`<span class="cite">${c}</span>`).join('')}<div class="fl" style="margin-top:10px"><button class="ab" data-add>Add to IC memo risks</button><button class="ab" data-req>Draft seller request</button></div></div>`:''}</div>`).join('')}</div>`;
+  if(d.tab==='ask')body+=`<div class="card"><div class="chat" id="dchat">${d.asked.length?d.asked.map(i=>`<div class="msg u">${Q[i][0]}</div><div class="msg a">${Q[i][1]}<div>${Q[i][2].map(c=>`<span class="cite">${c}</span>`).join('')}</div></div>`).join(''):'<p style="color:var(--a-mut)">Ask anything about the data room. Every answer links to its source page.</p>'}</div>
+  <div class="fl" style="margin-top:12px">${Q.map((q,i)=>d.asked.includes(i)?'':`<button class="ab" data-q="${i}">${q[0]}</button>`).join('')}</div>
+  <form class="fl" id="dform" style="margin-top:10px"><input type="text" id="dqin" placeholder="Type a question" style="flex:1" aria-label="Question"><button class="ab pri">Ask</button></form><p id="dhint" style="color:var(--a-mut);font-size:12px;margin-top:6px"></p></div>`;
+  if(d.tab==='memo')body+=`<div class="card memo" id="dmemo">${d.memo?memo():`<h5>Investment Committee memo</h5><p style="color:var(--a-mut)">Drafted in Endeavour’s template from the findings and extracted facts. Every figure links back to the data room.</p><button class="ab pri" id="dgen" style="margin-top:8px">Draft IC memo</button>`}</div>`}
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>Diligence Copilot</div><a href="#" class="on" onclick="return false">Project Cascade</a><a href="#" onclick="return false">Project Basalt</a><a href="#" onclick="return false">Project Juniper</a><div class="sm">Library</div><a href="#" onclick="return false">Red-flag checklist</a><a href="#" onclick="return false">IC memo template</a></aside><div class="main">${head}${body}</div></div>`;
+ const R=()=>P.diligence.render(el);
+ const run=el.querySelector('#drun');if(run)run.onclick=()=>P.diligence.run(el);
+ el.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{d.tab=b.dataset.t;R()});
+ el.querySelectorAll('.find>button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;d.open=d.open===i?-1:i;R()});
+ el.querySelectorAll('[data-add]').forEach(b=>b.onclick=()=>toast('Added to the risks section of the IC memo'));
+ el.querySelectorAll('[data-req]').forEach(b=>b.onclick=()=>toast('Seller information request drafted for review'));
+ el.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{d.asked.push(+b.dataset.q);R()});
+ const fm=el.querySelector('#dform');if(fm)fm.onsubmit=e=>{e.preventDefault();el.querySelector('#dhint').textContent='In the live build, Claude answers any question from the data room with page citations. In this prototype, try one of the suggested questions above.'};
+ const gm=el.querySelector('#dgen');if(gm)gm.onclick=()=>{d.memo=true;R();toast('IC memo first draft ready · 6 sections')};
+ const cp=el.querySelector('#dcopy');if(cp)cp.onclick=async()=>{try{await navigator.clipboard.writeText(el.querySelector('#dmemo').innerText);toast('Memo copied')}catch(e){toast('Copy is blocked in this viewer')}};
+},
+run(el){if(d.ph==='done')return;d.ph='run';d.pct=0;d.stage=0;this.render(el);clearInterval(timer);timer=setInterval(()=>{d.pct+=4;d.stage=Math.min(3,Math.floor(d.pct/25));if(d.pct>=100){clearInterval(timer);d.ph='done';d.tab='find';d.open=0}if(document.body.contains(el))this.render(el);else{clearInterval(timer);d.ph='done'}},110)},
+steps:[
+ ['A new data room lands: 412 documents for Project Cascade, a Fresno food manufacturer.',el=>{P.diligence.reset();P.diligence.render(el)}],
+ ['Run the copilot. It classifies, extracts and cross-checks everything in minutes, inside Endeavour’s own cloud.',el=>P.diligence.run(el)],
+ ['Findings are ranked by severity. Open the top one: 31% customer concentration with a 90-day exit clause, cited to the page.',el=>{clearInterval(timer);Object.assign(d,{ph:'done',tab:'find',open:0});P.diligence.render(el);hl(el,'#dfind')}],
+ ['The second high finding is the one that kills deals late: change-of-control consent on 44% of revenue.',el=>{Object.assign(d,{ph:'done',tab:'find',open:1});P.diligence.render(el)}],
+ ['Ask the data room a question in plain English. The answer cites the lease and the AP ledger.',el=>{clearInterval(timer);Object.assign(d,{ph:'done',tab:'ask'});if(!d.asked.includes(1))d.asked.push(1);P.diligence.render(el)}],
+ ['Draft the IC memo. The team starts from a cited first draft instead of a blank page.',el=>{clearInterval(timer);Object.assign(d,{ph:'done',tab:'memo',memo:true});P.diligence.render(el);hl(el,'#dmemo')}]]};
+function memo(){return `<div class="ah"><h5 style="margin:0">IC memo, first draft · Summit Valley Foods</h5><button class="ab" id="dcopy">Copy memo</button></div>
+<h6>Recommendation</h6><p>Proceed to final diligence with a majority recapitalisation, subject to customer consent on the Fresh Harvest, Valley Co-op and Northgate contracts.</p>
+<h6>Business overview</h6><p>Founder-owned prepared foods maker in Fresno, CA. $84.0M FY25 revenue across retail grocery (62%), foodservice (26%) and private label (12%). 410 employees, one plant.</p>
+<h6>Financial summary</h6><table><thead><tr><th>$M</th><th class="n">FY23</th><th class="n">FY24</th><th class="n">FY25</th></tr></thead><tbody><tr><td>Revenue</td><td class="n">70.2</td><td class="n">77.5</td><td class="n">84.0</td></tr><tr><td>Adj. EBITDA (QoE)</td><td class="n">8.1</td><td class="n">9.3</td><td class="n">10.4</td></tr><tr><td>Margin</td><td class="n">11.5%</td><td class="n">12.0%</td><td class="n">12.4%</td></tr></tbody></table>
+<h6>Key risks and mitigants</h6><p>Customer concentration (31%): seek a multi-year renewal before close. Change-of-control consent on 44% of revenue: make consents a closing condition. EBITDA gap of $0.8M: price off the QoE figure.</p>
+<h6>Value creation</h6><p>Second-shift capacity at Fresno, foodservice expansion into Oregon and Washington, and a pricing review on private label.</p>
+<h6>Open items</h6><p>Environmental Phase I, insurance review, and management interviews with the plant manager and VP Sales.</p>`}
+}
+/* Portfolio Pulse */
+{
+const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct'];
+const mk=(b,g,v)=>{const plan=M.map((_,i)=>+(b*(1+g*i/10)).toFixed(2));return{plan,act:plan.map((p,i)=>+(p*(1+v[i])).toFixed(2))}};
+const Co=[
+{id:'harbor',name:'Harbor Freightways',sec:'Logistics',st:'WA',erp:'NetSuite',st2:'ok',m:12.4,cash:9.8,d:mk(6.2,.08,[.02,.03,.01,.04,.03,.05,.02,.04,.05,.06]),flags:[],lev:[['Fuel surcharge pass-through on 14 lanes',0.6],['Dock labour scheduling',0.3]]},
+{id:'juniper',name:'Juniper Dental Partners',sec:'Healthcare',st:'OR',erp:'Sage Intacct',st2:'ok',m:18.1,cash:6.1,d:mk(4.1,.1,[0,.01,.02,.01,0,.02,.03,.02,.01,.03]),flags:[],lev:[['Hygiene recall automation',0.4]]},
+{id:'mesa',name:'Mesa Snack Co.',sec:'Consumer',st:'AZ',erp:'QuickBooks',st2:'act',m:9.2,cash:2.4,d:mk(5.3,.06,[.01,0,-.01,-.02,-.03,-.04,-.05,-.06,-.07,-.08]),
+ flags:[['p-b','Revenue 8% below plan in October','Two grocery accounts cut promotional volume: Desert Fresh (−$0.21M) and Valley Mart (−$0.14M).'],['p-b','DSO up from 41 to 52 days','The same two accounts moved to 60-day terms in July without a price change.'],['p-w','Cash runway 4.1 months at current burn','Below the 6-month floor set in the board plan.']],
+ lev:[['Restore 45-day terms or add a 2% early-pay discount',0.9],['Trade promotion ROI review on 38 SKUs',0.7],['Consolidate 3 co-packers to 2',0.5]]},
+{id:'northline',name:'Northline Controls',sec:'Industrials',st:'CO',erp:'Dynamics 365',st2:'watch',m:14.6,cash:5.2,d:mk(7.8,.07,[.01,.02,0,-.01,0,-.02,-.01,-.03,-.02,-.03]),flags:[['p-w','Gross margin down 1.8 points','Copper costs rose 12% since July; price increases lag by one quarter.']],lev:[['Index pricing to copper on 6 product lines',1.1]]},
+{id:'clear',name:'Clearwater Benefits',sec:'Business services',st:'CA',erp:'NetSuite',st2:'ok',m:22.3,cash:7.7,d:mk(3.9,.09,[.02,.01,.03,.02,.04,.03,.02,.03,.04,.03]),flags:[],lev:[['Renewal pricing on 120 small-group clients',0.5]]},
+{id:'alder',name:'Alder Outdoor',sec:'Consumer',st:'OR',erp:'NetSuite',st2:'ok',m:11.0,cash:4.4,d:mk(4.6,.05,[-.01,0,.01,.02,.01,0,.02,.01,.02,.01]),flags:[],lev:[['Wholesale reorder forecasting',0.4]]}];
+const p={sel:null,pack:false,sent:false,asked:false};
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const vs=c=>(sum(c.d.act)/sum(c.d.plan)-1)*100;
+const pill={ok:['p-ok','On track'],watch:['p-w','Watch'],act:['p-b','Needs attention']};
+P.portfolio={url:'pulse.praxisiq.ai/endeavour/october-2026',reset(){Object.assign(p,{sel:null,pack:false,sent:false,asked:false})},
+render(el){
+ const c=Co.find(x=>x.id===p.sel);let body;
+ if(!c){const ta=sum(Co.map(x=>sum(x.d.act))),tp=sum(Co.map(x=>sum(x.d.plan)));
+  body=`<div class="ah"><div><h4>Portfolio · October 2026 close</h4><div class="sub">6 companies · 4 ERPs · synced overnight, 2:14 AM</div></div><span class="pill p-b">2 need attention</span></div>
+  <div class="kv"><div><span>Revenue YTD</span><b>$${ta.toFixed(1)}M</b></div><div><span>vs plan</span><b style="color:${ta>=tp?'var(--ok)':'var(--bad)'}">${((ta/tp-1)*100).toFixed(1)}%</b></div><div><span>Board packs ready</span><b>4 of 6</b></div><div><span>Controller hours saved</span><b>94 h</b></div></div>
+  <div class="pc" id="pgrid">${Co.map(x=>{const v=vs(x),mx=Math.max(...x.d.act);return `<button class="pcard" data-id="${x.id}"><div class="ah" style="align-items:start"><b>${x.name}</b><span class="pill ${pill[x.st2][0]}">${pill[x.st2][1]}</span></div><span style="color:var(--a-mut);font-size:12px">${x.sec} · ${x.st} · ${x.erp}</span><div class="spark">${x.d.act.map(a=>`<i style="height:${a/mx*100}%"></i>`).join('')}</div><div class="fl" style="justify-content:space-between"><span>YTD vs plan <b style="color:${v>=0?'var(--ok)':'var(--bad)'}">${v>=0?'+':''}${v.toFixed(1)}%</b></span><span>EBITDA <b>${x.m}%</b></span></div></button>`}).join('')}</div>
+  <div class="card"><h5>Ask Pulse</h5>${p.asked?`<div class="chat"><div class="msg u">Which companies are behind plan, and why?</div><div class="msg a">Two. Mesa Snack Co. is 3.8% behind YTD, driven by promotional cuts and longer payment terms at two grocery accounts. Northline Controls is 0.9% behind, driven by copper-driven margin pressure with price increases lagging a quarter. The other four are ahead of plan.</div></div>`:`<button class="ab" id="pask">Which companies are behind plan, and why?</button>`}</div>`}
+ else{const v=vs(c),mx=Math.max(...c.d.act,...c.d.plan)*1.08;
+  body=`<div class="ah"><div><button class="ab" id="pback" style="margin-bottom:8px">← Portfolio</button><h4>${c.name}</h4><div class="sub">${c.sec} · ${c.erp} · October 2026 close</div></div><span class="pill ${pill[c.st2][0]}">${pill[c.st2][1]}</span></div>
+  <div class="kv"><div><span>Revenue YTD</span><b>$${sum(c.d.act).toFixed(1)}M</b></div><div><span>vs plan</span><b style="color:${v>=0?'var(--ok)':'var(--bad)'}">${v>=0?'+':''}${v.toFixed(1)}%</b></div><div><span>EBITDA margin</span><b>${c.m}%</b></div><div><span>Cash</span><b>$${c.cash}M</b></div></div>
+  <div class="split"><div class="card"><h5>Monthly revenue vs plan ($M)</h5><div class="chart">${c.d.act.map((a,i)=>`<div class="c" title="${M[i]}: $${a}M vs plan $${c.d.plan[i]}M"><i class="${a<c.d.plan[i]?'lo':''}" style="height:${a/mx*100}%"></i><b style="bottom:${c.d.plan[i]/mx*100}%"></b></div>`).join('')}</div><div class="cx">${M.map(m=>`<span>${m}</span>`).join('')}</div><p style="font-size:12px;color:var(--a-mut);margin-top:6px">Bars are actuals; the dark tick is plan. Amber bars are below plan.</p></div>
+  <div class="card" id="pflags"><h5>Exceptions, explained</h5>${c.flags.length?c.flags.map(f=>`<div class="sig"><span class="pill ${f[0]}">${f[0]==='p-b'?'Act':'Watch'}</span><b>${f[1]}</b><span class="src" style="font-size:13px;color:var(--a-ink)">${f[2]}</span></div>`).join(''):'<p style="color:var(--a-mut)">No exceptions this month. All KPIs within plan thresholds.</p>'}</div></div>
+  <div class="card" id="plev"><h5>Value-creation levers, sized from ${c.name.split(' ')[0]}’s data</h5><table><thead><tr><th>Lever</th><th class="n">Annual EBITDA</th><th></th></tr></thead><tbody>${c.lev.map(l=>`<tr><td>${l[0]}</td><td class="n">+$${l[1].toFixed(1)}M</td><td class="n"><button class="ab" data-lev>Send to operating partner</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="card memo" id="ppack"><div class="ah"><h5 style="margin:0">Board pack narrative</h5>${p.pack?`<button class="ab pri" id="psend" ${p.sent?'disabled':''}>${p.sent?'Sent to board':'CFO approve and send to board'}</button>`:''}</div>${p.pack?narr(c,v):`<p style="color:var(--a-mut)">Written in ${c.name}’s own reporting format. The CFO edits and approves before it goes out.</p><button class="ab pri" id="pgen" style="margin-top:8px">Generate board pack</button>`}</div>`}
+ el.innerHTML=`<div class="abody"><aside class="side"><div class="logo"><i></i>Portfolio Pulse</div><a href="#" class="on" onclick="return false">Portfolio</a><a href="#" onclick="return false">Board packs</a><a href="#" onclick="return false">Levers</a><a href="#" onclick="return false">Data sync</a><div class="sm">Last sync</div><a href="#" onclick="return false">All 6 ERPs · 2:14 AM</a></aside><div class="main">${body}</div></div>`;
+ const R=()=>P.portfolio.render(el);
+ el.querySelectorAll('.pcard').forEach(b=>b.onclick=()=>{p.sel=b.dataset.id;p.pack=false;p.sent=false;R()});
+ const bk=el.querySelector('#pback');if(bk)bk.onclick=()=>{p.sel=null;R()};
+ const ak=el.querySelector('#pask');if(ak)ak.onclick=()=>{p.asked=true;R()};
+ const gn=el.querySelector('#pgen');if(gn)gn.onclick=()=>{p.pack=true;R()};
+ const sd=el.querySelector('#psend');if(sd)sd.onclick=()=>{p.sent=true;R();toast('Board pack sent to 5 directors with CFO approval')};
+ el.querySelectorAll('[data-lev]').forEach(b=>b.onclick=()=>toast('Lever brief sent to the operating partner'));
+},
+steps:[
+ ['October books just closed. Pulse pulled all six companies from four different ERPs overnight. No templates were emailed to CFOs.',el=>{P.portfolio.reset();P.portfolio.render(el)}],
+ ['Ask the portfolio a question. Two companies are behind plan, and Pulse says why.',el=>{p.sel=null;p.asked=true;P.portfolio.render(el)}],
+ ['Open Mesa Snack Co. Revenue has slipped below plan for seven straight months.',el=>{p.sel='mesa';p.pack=false;p.sent=false;P.portfolio.render(el)}],
+ ['The variance is explained, not just shown: two grocery accounts cut promotions and moved to 60-day terms.',el=>{p.sel='mesa';P.portfolio.render(el);hl(el,'#pflags')}],
+ ['Pulse sizes levers from Mesa’s own data, so the operating partner arrives with specifics.',el=>{p.sel='mesa';P.portfolio.render(el);hl(el,'#plev')}],
+ ['Generate the board pack in Mesa’s format, then the CFO approves and sends it.',el=>{p.sel='mesa';p.pack=true;p.sent=true;P.portfolio.render(el);hl(el,'#ppack');toast('Board pack sent to 5 directors with CFO approval')}]]};
+function narr(c,v){const last=c.d.act[9],pl=c.d.plan[9];return `<h6>October summary</h6><p>${c.name} recorded $${last.toFixed(2)}M of revenue in October against a plan of $${pl.toFixed(2)}M (${((last/pl-1)*100).toFixed(1)}%). Year to date revenue is $${sum(c.d.act).toFixed(1)}M, ${v>=0?'ahead of':'behind'} plan by ${Math.abs(v).toFixed(1)}%. EBITDA margin is ${c.m}% and cash is $${c.cash}M.</p>
+<h6>What changed</h6><p>${c.flags.length?c.flags.map(f=>f[1]+'. '+f[2]).join(' '):'Performance stayed within plan on every tracked KPI.'}</p>
+<h6>Management actions proposed</h6><p>${c.lev.map(l=>l[0]+' (+$'+l[1].toFixed(1)+'M EBITDA)').join('; ')}.</p>`}
+}
+function hl(el,s){el.querySelectorAll('.hl').forEach(x=>x.classList.remove('hl'));const t=el.querySelector(s);if(t){t.classList.add('hl');t.scrollIntoView({block:'nearest',behavior:'smooth'});setTimeout(()=>t.classList.remove('hl'),2600)}}
+
+/* ---------- detail ---------- */
+let cur=null,tab='proto',wi=0;
+function drawDetail(u){
+ const t=total(u);
+ $('#detail').innerHTML=`<header class="band dhead"><div class="wrap"><a class="back" href="#">← All use cases</a>
+ <div class="dgrid"><div><span class="flag"><i></i>${u.tag}</span><h1 style="margin-top:8px">${u.name}</h1><p style="margin-top:12px;max-width:70ch"><b>Pain.</b> ${u.pain}</p><p style="margin-top:8px;max-width:70ch"><b>Solution.</b> ${u.sol}</p></div>
+ <div class="dstats"><div><b id="dtot">${money(t)}</b><span>potential value a year</span></div><div><b>${u.weeks} weeks</b><span>to a working pilot</span></div></div></div>
+ <div class="tabs" role="tablist">${[['proto','Interactive prototype'],['build','Step-by-step build'],['roi','ROI model']].map(x=>`<button role="tab" aria-selected="${tab===x[0]}" data-tab="${x[0]}">${x[1]}</button>`).join('')}</div></div></header>
+ <section class="band"><div class="wrap" id="tabbody"></div></section>`;
+ $('#detail').querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;drawDetail(u)});
+ const tb=$('#tabbody');
+ if(tab==='proto'){const m=P[u.id];
+  tb.innerHTML=`<div class="wt"><span class="ct" id="wct"></span><span id="wtx"></span><div class="nav"><button id="wprev">Back</button><button class="go" id="wnext">Next step</button></div></div><div class="app"><div class="chrome"><i></i><i></i><i></i><span class="url">${m.url}</span></div><div id="appel"></div></div><p class="sample">Sample data: every company, person and figure in this prototype is fictional. Use the guided steps above or click freely.</p>`;
+  const el=$('#appel');
+  const show=()=>{$('#wct').textContent=`Step ${wi+1} of ${m.steps.length}`;$('#wtx').textContent=m.steps[wi][0];$('#wprev').disabled=wi===0;$('#wnext').textContent=wi===m.steps.length-1?'Start over':'Next step'};
+  $('#wnext').onclick=()=>{wi=wi===m.steps.length-1?0:wi+1;m.steps[wi][1](el);show()};
+  $('#wprev').onclick=()=>{if(wi>0){wi--;m.steps[wi][1](el);show()}};
+  m.steps[wi][1](el);show()}
+ else if(tab==='build'){
+  tb.innerHTML=`<h2>How we’d build it in ${u.weeks} weeks</h2><div class="arch">${u.arch.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}</div>
+  <div class="steps">${u.build.map(s=>`<div class="step"><span class="wk">${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p><div class="tools">${s[3].map(x=>`<span class="chip">${x}</span>`).join('')}</div><p class="out"><b>Done when:</b> ${s[4]}</p></div>`).join('')}</div>
+  <p class="note">Team: one PraxisIQ forward-deployed engineer and a solutions lead, with a named Endeavour sponsor and a few hours a week from the end users.</p>`}
+ else{const v=roiVals[u.id];
+  tb.innerHTML=`<div class="roi"><div><h2>Change the assumptions</h2><p class="mut" style="margin:8px 0 18px">Defaults are conservative planning figures, not Endeavour data. Replace them with your own.</p>${u.inputs.map(i=>`<div class="sl"><label for="in-${i.id}">${i.l}<output id="o-${i.id}">${i.f(v[i.id])}</output></label><input type="range" id="in-${i.id}" min="${i.min}" max="${i.max}" step="${i.step}" value="${v[i.id]}"></div>`).join('')}<button class="btn ghost" id="rreset">Reset to defaults</button></div>
+  <div class="res" id="res"></div></div>`;
+  const draw=()=>{const parts=u.calc(v),sm=parts.reduce((a,b)=>a+b[1],0);$('#res').innerHTML=`<p class="lbl">Estimated value a year</p><div class="big">${money(sm)}</div><p class="mut" style="margin-bottom:10px">${u.roiType}</p>${parts.map(p=>`<div class="rrow"><span>${p[0]}</span><b>${money(p[1])}</b><div class="rbar"><i style="width:${sm?p[1]/sm*100:0}%"></i></div></div>`).join('')}<p class="note">Payback: a ${u.weeks}-week build typically costs a small fraction of the first year’s value at these assumptions.</p>`;$('#dtot').textContent=money(sm)};
+  u.inputs.forEach(i=>{$('#in-'+i.id).oninput=e=>{v[i.id]=+e.target.value;$('#o-'+i.id).textContent=i.f(v[i.id]);draw()}});
+  $('#rreset').onclick=()=>{u.inputs.forEach(i=>v[i.id]=i.v);drawDetail(u)};
+  draw()}
+}
+
+/* ---------- router ---------- */
+let pendingTab=null;
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-tab]');if(a)pendingTab=a.dataset.tab;const s=e.target.closest('a[data-sec]');if(s){e.preventDefault();if(location.hash)location.hash='';setTimeout(()=>document.getElementById(s.dataset.sec).scrollIntoView({behavior:'smooth'}),30)}});
+function route(){const id=location.hash.slice(1);const u=UC.find(x=>x.id===id);
+ if(u){if(cur!==u.id){wi=0;tab='proto';if(P[u.id].reset)P[u.id].reset()}if(pendingTab){tab=pendingTab;pendingTab=null}cur=u.id;$('#home').hidden=true;$('#detail').hidden=false;drawDetail(u);window.scrollTo(0,0)}
+ else{cur=null;$('#detail').hidden=true;$('#home').hidden=false;drawHome()}}
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
